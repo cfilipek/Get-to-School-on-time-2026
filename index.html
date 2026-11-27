@@ -82,7 +82,7 @@ From departure to the school steps: **43 min by train · 39 min by bus**
 (link: &quot;Board the train&quot;)[
   (set: $clock to $departureMinute)
   (go-to: &quot;On the Ride&quot;)
-]</tw-passagedata><tw-passagedata pid="5" name="On the Ride" tags="" position="950,425" size="100,100">(set: $textedMorgan to false)
+]</tw-passagedata><tw-passagedata pid="5" name="On the Ride" tags="" position="950,425" size="100,100">(set: $textedMorgan to false, $usedEarlyTime to false)
 
 **You catch the $departure $route.**
 
@@ -121,16 +121,35 @@ You scroll up. The screenshot starts one message too late. Right above it, you&#
 
 **School entrance · (print: _hour):(if: _minute &lt; 10)[0](print: _minute) a.m.**
 
-Your phone clicks into its Yondr pouch. Morgan&#39;s waiting just inside the doors.
+(if: $usedEarlyTime is false)[
+  You snap your Yondr pouch shut. Morgan&#39;s waiting just inside the doors.
 
-(if: $textedMorgan)[
-  “Hey,” Morgan says. “I saw your text.”
+  (if: $textedMorgan)[
+    “Hey,” Morgan says. “I saw your text.”
+  ]
+  (else:)[
+    Morgan steps aside to let a group pass. “Got a minute?”
+  ]
 ]
 (else:)[
-  Morgan steps aside to let a group pass. “Got a minute?”
+  You spot Morgan again by the stairs.
 ]
 
 First period is three minutes away. The bell rings at 9:00.
+
+(if: $clock &lt; 525 and $usedEarlyTime is false)[
+  (if: $homeworkDone is false)[
+    (link: &quot;Finish your paragraph in the lobby (10 min)&quot;)[
+      (set: $homeworkDone to true, $usedEarlyTime to true, $clock to $clock + 10)
+      (go-to: &quot;School Steps&quot;)
+    ]
+  ]
+
+  (link: &quot;Take a lap around the first floor (6 min)&quot;)[
+    (set: $usedEarlyTime to true, $clock to $clock + 6)
+    (go-to: &quot;School Steps&quot;)
+  ]
+]
 
 (link: &quot;Head straight to class (3 min)&quot;)[
   (set: $stoppedForMorgan to false, $clock to $clock + 3)
